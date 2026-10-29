@@ -66,12 +66,20 @@
             font-size: 18px;
             margin: 0 2px;
         }
+
+        #successMessage {
+            display: none;
+            color: green;
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
     </style>
 </head>
 
 <body>
 
-    <form class="booking-form">
+    <form class="booking-form" id="bookingForm">
         <h1>Hotel Room Booking Form</h1>
 
         <div class="form-row">
@@ -120,7 +128,34 @@
 
         <button type="submit">Book Now</button>
         <button type="reset">Reset Form</button>
+
+        <p id="successMessage">
+            Form Submitted Successfully!
+        </p>
     </form>
+
+    <script>
+        const form = document.getElementById("bookingForm");
+        const message = document.getElementById("successMessage");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const checkin = document.getElementById("checkin").value;
+            const checkout = document.getElementById("checkout").value;
+
+            if (checkout <= checkin) {
+                alert("Check-out date must be after check-in date.");
+                return;
+            }
+
+            message.style.display = "block";
+        });
+
+        form.addEventListener("reset", function() {
+            message.style.display = "none";
+        });
+    </script>
 
 </body>
 </html>
